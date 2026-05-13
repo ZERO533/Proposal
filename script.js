@@ -19,6 +19,7 @@ if (typeof gsap === "undefined" || typeof ScrollTrigger ===
 let sections = gsap.utils.toArray(".fleftlm");
 let leftTrack = document.querySelector(".fleft-track");
 let sectionCount = sections.length - 1;
+let media = gsap.matchMedia();
 
 function getSectionHeight() {
   return sections[0]?.offsetHeight || 0;
@@ -28,36 +29,41 @@ function getScrollDistance() {
   return getSectionHeight() * sectionCount;
 }
 
-gsap.to(leftTrack, {
-  y: () => -getScrollDistance(),
-  ease: "none",
-  scrollTrigger: {
-    trigger: "#fimage",
-    pin: true,
-    start: "top top",
-    end: () => `+=${getScrollDistance()}`,
-    scrub: 1,
-    invalidateOnRefresh: true,
-  },
-});
-
 Shery.imageEffect(".frightimg", {
   style: 5,
   config: {onMouse:{value:1}},
 
 
   slideStyle: (setScroll) => {
-    ScrollTrigger.create({
-      trigger: "#fimage",
-      start: "top top",
-      end: () => `+=${getScrollDistance()}`,
-      scrub: 1,
-      invalidateOnRefresh: true,
-      onUpdate: (self) => {
-        setScroll(self.progress * sectionCount);
-      }
+    media.add("(min-width: 769px)", () => {
+      gsap.to(leftTrack, {
+        y: () => -getScrollDistance(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#fimage",
+          pin: true,
+          start: "top top",
+          end: () => `+=${getScrollDistance()}`,
+          scrub: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      ScrollTrigger.create({
+        trigger: "#fimage",
+        start: "top top",
+        end: () => `+=${getScrollDistance()}`,
+        scrub: 1,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          setScroll(self.progress * sectionCount);
+        }
+      });
     });
 
+    media.add("(max-width: 768px)", () => {
+      setScroll(0);
+    });
   }
 
 });

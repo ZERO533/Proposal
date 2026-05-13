@@ -15,6 +15,7 @@ body {
   background: #fff;
   color: #000;
   font-family: "open sans", sans-serif;
+  overflow-x: hidden;
 }
 #home {
   width: 100%;
@@ -45,20 +46,18 @@ body {
   font-weight: bold;
 }
 #home #homemain {
-  height: 30vh;
+  min-height: 30vh;
   width: 100%;
-
-  align-items: center;
-  justify-content: center;
   padding: 15vw 15vw;
   padding-top: 50px;
   margin-top: 10%;
 }
 #home #homemain #headings {
-  font-size: 50px;
+  font-size: clamp(2.5rem, 7vw, 5rem);
   color: #fff;
   margin-bottom: 20px;
   display: flex;
+  flex-wrap: wrap;
   line-height: 1;
   gap: 20px;
 }
@@ -82,7 +81,7 @@ body {
   font-weight: bold;
 }
 #name {
-  font-size: 40px;
+  font-size: clamp(2rem, 6vw, 2.5rem);
   color: transparent;
   -webkit-text-stroke: 1px #000;
   margin-bottom: 0px;
@@ -114,39 +113,36 @@ body {
 #main #mid #projects:hover {
   color: #b94848;
 }
-  #fimage {
-    width: 100%;
-    height: 100vh;
-    padding: 0 15vw;
-    display: flex;
-    align-items: flex-start;
-    
-    
-  }
+#fimage {
+  width: 100%;
+  min-height: 100vh;
+  padding: 0 15vw;
+  display: flex;
+  align-items: flex-start;
+  gap: 4vw;
+}
 
-  #fleft {
-    width: 40%;
-    height: 100%;
-    overflow: hidden;
-    position: relative;
-   
-  }
+#fleft {
+  width: 40%;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
 
-  .fleft-track {
-    width: 100%;
-  }
+.fleft-track {
+  width: 100%;
+}
 
-  .fleftlm {
-    width: 100%;
-    height: 100vh;
-  
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    font-style: italic;
-    border-radius: 10px;
-    padding-right: 2vw;
-  }
+.fleftlm {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  font-style: italic;
+  border-radius: 10px;
+  padding-right: 2vw;
+}
 
 .fleftlm h3 {
   font-size: 18px;
@@ -163,7 +159,7 @@ body {
 
 #fimage #fright {
     width: 60%;
-    height: 100%;
+    height: 100vh;
     border-radius: 10px;
     display: flex;
     justify-content: center;
@@ -174,9 +170,8 @@ body {
   .frightimg {
     height: 100%;
     width: 100%;
-    max-width: 30vw;
+    max-width: 32vw;
     border-radius: 10px;
-    
     position: relative;
     border-radius: 10px;
     margin-left: 0;
@@ -203,7 +198,7 @@ body {
   border-radius: 100px;
   background-color: #000;
   color: #fff;
-  padding: 0.5vw 2vw;
+  padding: 12px 28px;
   font-size: 13px;
 }
 #dev {
@@ -220,7 +215,7 @@ body {
   font-weight: bold;
 }
 #dev p {
-  width: 60%;
+  width: min(60%, 680px);
   font-size: 18px;
   color: #000;
   font-weight: 200;
@@ -230,14 +225,14 @@ body {
 }
 #courses{
     width: 100%;
-    height: 300%;
     padding: 2vw 15vw;
-  
 }
 #courses #abtcourses {
   display: flex;
   justify-content: space-between;
   width: 100%;
+  gap: 2vw;
+  flex-wrap: wrap;
 }
 
 #courses #abtcourses .content .courseimage {
@@ -263,10 +258,10 @@ body {
 }
 #courses #abtcourses .content{
     height: 100%;
-   
     padding: 1vw;
     border-radius: 10px;
     width: 30%;
+    min-width: 240px;
 }
 /* .content h3 {
   border-radius: 100px;
@@ -303,8 +298,9 @@ body {
   width: 100%;
   margin-top: 10px;
   padding: 2vw 15vw;
-  padding-right: 50vw;
   display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
   justify-content: space-between;
 }
 
@@ -314,4 +310,168 @@ body {
   color: #000;
   font-weight: bold;
 
+}
+
+.instalinks {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.instadp img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.username a {
+  color: #000;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+  #home #homemain,
+  #home #homelast,
+  #main #mid,
+  #dev,
+  #courses,
+  #insta,
+  #instagram {
+    padding-left: 8vw;
+    padding-right: 8vw;
+  }
+
+  #fimage {
+    padding: 0 8vw;
+    gap: 32px;
+  }
+
+  #fleft {
+    width: 45%;
+  }
+
+  #fimage #fright {
+    width: 55%;
+  }
+
+  .frightimg {
+    max-width: 100%;
+  }
+
+  #dev p {
+    width: 100%;
+  }
+
+  #courses #abtcourses .content {
+    width: calc(50% - 1vw);
+  }
+}
+
+@media (max-width: 768px) {
+  #nav {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  #right {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  #nav a {
+    font-size: 16px;
+  }
+
+  #home #homemain {
+    margin-top: 0;
+    padding-top: 32px;
+  }
+
+  #home #homemain #headings {
+    gap: 10px;
+  }
+
+  #fimage {
+    min-height: auto;
+    display: block;
+    padding: 0 8vw;
+  }
+
+  #fleft,
+  #fimage #fright {
+    width: 100%;
+    height: auto;
+  }
+
+  #fleft {
+    overflow: visible;
+  }
+
+  .fleft-track {
+    transform: none !important;
+  }
+
+  .fleftlm {
+    height: auto;
+    min-height: auto;
+    padding: 0 0 24px;
+  }
+
+  .frightimg {
+    max-width: 100%;
+    height: 70vw;
+    min-height: 320px;
+    margin-bottom: 24px;
+  }
+
+  #btn {
+    padding: 32px 8vw;
+  }
+
+  #courses #abtcourses .content {
+    width: 100%;
+    padding: 12px 0;
+  }
+
+  #insta {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  #home #homemain,
+  #home #homelast,
+  #main #mid,
+  #dev,
+  #courses,
+  #insta,
+  #instagram,
+  #fimage {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  #name {
+    margin-bottom: 8px;
+  }
+
+  #aboutme,
+  #aboutweb,
+  #dev p,
+  .fleftlm p,
+  #courses #abtcourses .content .courseabout {
+    font-size: 15px;
+  }
+
+  .frightimg {
+    height: 85vw;
+    min-height: 260px;
+  }
+
+  #btnn {
+    width: 100%;
+    justify-content: center;
+  }
 }
