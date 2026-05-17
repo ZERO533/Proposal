@@ -6,7 +6,8 @@ if (typeof gsap === "undefined" || typeof ScrollTrigger ===
   gsap.registerPlugin(ScrollTrigger);
 
   Shery.mouseFollower();
-  Shery.makeMagnet(".magnet");
+  Shery.makeMagnet(".magnet, #btnn");
+  //Shery.makeMagnet("#btnn");
 
   Shery.hoverWithMediaCircle("#headings h1", {
     images: [
