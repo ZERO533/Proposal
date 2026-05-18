@@ -21,6 +21,7 @@ let sections = gsap.utils.toArray(".fleftlm");
 let leftTrack = document.querySelector(".fleft-track");
 let sectionCount = sections.length - 1;
 let media = gsap.matchMedia();
+let mobileTriggers = [];
 
 function getSectionHeight() {
   return sections[0]?.offsetHeight || 0;
@@ -30,6 +31,28 @@ function getScrollDistance() {
   return getSectionHeight() * sectionCount;
 }
 
+function clearMobileTriggers() {
+  mobileTriggers.forEach((trigger) => trigger.kill());
+  mobileTriggers = [];
+}
+
+function setupMobileScroll(setScroll) {
+  clearMobileTriggers();
+  setScroll(0);
+
+  sections.forEach((section, index) => {
+    mobileTriggers.push(
+      ScrollTrigger.create({
+        trigger: section,
+        start: "top 70%",
+        end: "bottom 35%",
+        onEnter: () => setScroll(index),
+        onEnterBack: () => setScroll(index),
+      })
+    );
+  });
+}
+
 Shery.imageEffect(".frightimg", {
   style: 5,
   config: {onMouse:{value:1}},
@@ -37,6 +60,8 @@ Shery.imageEffect(".frightimg", {
 
   slideStyle: (setScroll) => {
     media.add("(min-width: 769px)", () => {
+      clearMobileTriggers();
+
       gsap.to(leftTrack, {
         y: () => -getScrollDistance(),
         ease: "none",
@@ -63,7 +88,11 @@ Shery.imageEffect(".frightimg", {
     });
 
     media.add("(max-width: 768px)", () => {
-      setScroll(0);
+      setupMobileScroll(setScroll);
+
+      return () => {
+        clearMobileTriggers();
+      };
     });
   }
 
